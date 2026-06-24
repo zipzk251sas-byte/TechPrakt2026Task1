@@ -29,6 +29,16 @@ export default function App() {
     setTaskTitle('')
   }
 
+  const toggleTask = (id) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    )
+  }
+
   return (
     <div className="app">
       <h1>Трекер завдань</h1>
@@ -48,7 +58,11 @@ export default function App() {
 
       <div className="task-list">
         {tasks.map((task) => (
-          <div key={task.id} className="task-card">
+          <div
+            key={task.id}
+            className={`task-card ${task.completed ? 'completed' : ''}`}
+            onClick={() => toggleTask(task.id)}
+          >
             {task.title}
           </div>
         ))}
